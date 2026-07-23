@@ -23,12 +23,14 @@ Copy one file into your project root. Instant improvement.
 # Clone
 git clone https://github.com/AshrafDurjoy/genai-shared-patterns.git
 
-# Copy the core steering rules to your project
-cp genai-shared-patterns/steering/core-rules.md ~/.kiro/steering/
+# Copy the core steering rules to your AI tool's config
+cp genai-shared-patterns/steering/core-rules.md <your-config-dir>/steering/
 
 # Or just grab one skill to try immediately
-cp -r genai-shared-patterns/skills/verify/ ~/.kiro/skills/
+cp -r genai-shared-patterns/skills/verify/ <your-config-dir>/skills/
 ```
+
+Where `<your-config-dir>` is wherever your tool reads instructions from (`~/.claude/`, `~/.cursor/`, `.kiro/`, project root, etc.).
 
 That single `verify` skill gives your AI agent domain-specific verification (Terraform fmt+validate, Python lint, TypeScript build) that runs automatically after every code change. No more "looks good to me" from an agent that never checked.
 
@@ -194,7 +196,7 @@ This repo works with any AI coding tool that reads markdown instructions:
 
 | Tool | How to use |
 |------|-----------|
-| **Kiro CLI** | Native support. Drop files into `~/.kiro/` |
+| **Kiro CLI** | Drop files into `~/.kiro/` |
 | **Claude Code** | Use as CLAUDE.md or project instructions |
 | **Cursor** | Add to `.cursor/rules/` directory |
 | **GitHub Copilot** | Use as `.github/copilot-instructions.md` |
@@ -239,7 +241,7 @@ Pre-configured agent identities for different workflows:
 | `product-manager` | Requirements and prioritization |
 | `ci-workflow-agent` | Pipeline design and troubleshooting |
 | `iac` | Infrastructure as Code specialist |
-| `kiro_default` | General-purpose with full skill access |
+| `default` | General-purpose with full skill access |
 | `anthropic-skills` | Anthropic-native skill format |
 
 ---
