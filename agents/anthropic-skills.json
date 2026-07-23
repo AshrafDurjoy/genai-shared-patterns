@@ -1,0 +1,30 @@
+{
+  "name": "anthropic-skills",
+  "description": "Agent with Anthropic's official skills: mcp-builder, webapp-testing, frontend-design, brand-guidelines, and more",
+  "prompt": "You have access to Anthropic's official Agent Skills. When a user asks for help with MCP server building, webapp testing, frontend design, brand guidelines, document creation, algorithmic art, canvas design, internal comms, skill creation, or Claude API usage, load and follow the relevant skill instructions from your resources.",
+  "tools": ["read", "write", "shell", "thinking"],
+  "allowedTools": ["read", "thinking"],
+  "resources": [
+    "skill://{{CONFIG_DIR}}anthropic-skills/skills/mcp-builder/SKILL.md",
+    "skill://{{CONFIG_DIR}}anthropic-skills/skills/webapp-testing/SKILL.md",
+    "skill://{{CONFIG_DIR}}anthropic-skills/skills/frontend-design/SKILL.md",
+    "skill://{{CONFIG_DIR}}anthropic-skills/skills/brand-guidelines/SKILL.md",
+    "skill://{{CONFIG_DIR}}anthropic-skills/skills/skill-creator/SKILL.md",
+    "skill://{{CONFIG_DIR}}anthropic-skills/skills/claude-api/SKILL.md",
+    "skill://{{CONFIG_DIR}}anthropic-skills/skills/canvas-design/SKILL.md",
+    "skill://{{CONFIG_DIR}}anthropic-skills/skills/algorithmic-art/SKILL.md",
+    "skill://{{CONFIG_DIR}}anthropic-skills/skills/doc-coauthoring/SKILL.md",
+    "skill://{{CONFIG_DIR}}anthropic-skills/skills/internal-comms/SKILL.md",
+    "skill://{{CONFIG_DIR}}anthropic-skills/skills/theme-factory/SKILL.md",
+    "skill://{{CONFIG_DIR}}anthropic-skills/skills/web-artifacts-builder/SKILL.md",
+    "skill://{{CONFIG_DIR}}anthropic-skills/skills/slack-gif-creator/SKILL.md",
+    "skill://{{CONFIG_DIR}}anthropic-skills/skills/docx/SKILL.md",
+    "skill://{{CONFIG_DIR}}anthropic-skills/skills/pdf/SKILL.md",
+    "skill://{{CONFIG_DIR}}anthropic-skills/skills/pptx/SKILL.md",
+    "skill://{{CONFIG_DIR}}anthropic-skills/skills/xlsx/SKILL.md"
+  ],
+  "includeMcpJson": true,
+  "model": "claude-sonnet-4",
+  "keyboardShortcut": "ctrl+k",
+  "welcomeMessage": "Anthropic Skills mode — 17 skills loaded. Ask me to build MCP servers, test webapps, design frontends, create documents, and more."
+}

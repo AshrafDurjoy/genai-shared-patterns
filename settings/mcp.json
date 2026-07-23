@@ -1,0 +1,265 @@
+{
+  "mcpServers": {
+    "memory-enhanced": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-memory"],
+      "env": {
+        "MEMORY_FILE_PATH": "${HOME}/Github-Enterprise/mcp-configs/memory/memory.json"
+      },
+      "timeout": 30000,
+      "autoApprove": [
+        "create_entities",
+        "search_nodes",
+        "read_graph",
+        "add_observations",
+        "open_nodes",
+        "create_relations"
+      ]
+    },
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp"],
+      "timeout": 30000
+    },
+    "brave-search": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-brave-search"],
+      "env": {
+        "BRAVE_API_KEY": "<YOUR_BRAVE_API_KEY>"
+      },
+      "timeout": 30000,
+      "autoApprove": ["brave_web_search"]
+    },
+    "google-developer-knowledge": {
+      "url": "https://developerknowledge.googleapis.com/mcp"
+    },
+    "google-gce": {
+      "url": "https://compute.googleapis.com/mcp"
+    },
+    "google-gke": {
+      "url": "https://container.googleapis.com/mcp"
+    },
+    "google-bigquery": {
+      "url": "https://bigquery.googleapis.com/mcp"
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["@playwright/mcp"],
+      "timeout": 30000
+    },
+    "terraform-authoritative": {
+      "command": "${HOME}/Github-Enterprise/mcp-configs/mcp-venv/bin/python",
+      "args": ["${HOME}/Github-Enterprise/mcp-configs/servers/python/terraform_authoritative_mcp.py"],
+      "timeout": 30000
+    },
+    "aws-compliance-verification": {
+      "command": "${HOME}/Github-Enterprise/mcp-configs/mcp-venv/bin/python",
+      "args": ["${HOME}/Github-Enterprise/mcp-configs/servers/python/aws_compliance_verification_mcp.py"],
+      "env": {
+        "SSL_CERT_FILE": "/opt/homebrew/etc/ca-certificates/cert.pem",
+        "PATH": "/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+      },
+      "timeout": 30000
+    },
+    "kubernetes-validation": {
+      "command": "${HOME}/Github-Enterprise/mcp-configs/mcp-venv/bin/python",
+      "args": ["${HOME}/Github-Enterprise/mcp-configs/servers/python/kubernetes_validation_mcp.py"],
+      "timeout": 30000
+    },
+    "infrastructure-verification": {
+      "command": "${HOME}/Github-Enterprise/mcp-configs/mcp-venv/bin/python",
+      "args": ["${HOME}/Github-Enterprise/mcp-configs/servers/python/infrastructure_verification_mcp.py"],
+      "timeout": 30000
+    },
+    "aws-resource-validation": {
+      "command": "${HOME}/Github-Enterprise/mcp-configs/mcp-venv/bin/python",
+      "args": ["${HOME}/Github-Enterprise/mcp-configs/servers/python/aws_resource_validation_mcp.py"],
+      "timeout": 30000
+    },
+    "security-verification": {
+      "command": "${HOME}/Github-Enterprise/mcp-configs/mcp-venv/bin/python",
+      "args": ["${HOME}/Github-Enterprise/mcp-configs/servers/python/security_verification_mcp.py"],
+      "env": {
+        "SSL_CERT_FILE": "/opt/homebrew/etc/ca-certificates/cert.pem",
+        "PATH": "/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+      },
+      "timeout": 30000
+    },
+    "aws-terraform-mcp": {
+      "command": "uvx",
+      "args": ["awslabs.terraform-mcp-server@latest"],
+      "env": {
+        "AWS_PROFILE": "<YOUR_AWS_PROFILE>",
+        "AWS_REGION": "eu-west-1"
+      },
+      "timeout": 30000
+    }
+  },
+  "powers": {
+    "mcpServers": {
+      "power-aws-cost-optimization-awslabs.billing-cost-management-mcp-server": {
+        "command": "uvx",
+        "args": ["awslabs.billing-cost-management-mcp-server@latest"],
+        "env": {
+          "AWS_REGION": "us-east-1",
+          "AWS_PROFILE": "default",
+          "FASTMCP_LOG_LEVEL": "ERROR"
+        },
+        "disabled": false
+      },
+      "power-aws-cost-optimization-awslabs.aws-pricing-mcp-server": {
+        "command": "uvx",
+        "args": ["awslabs.aws-pricing-mcp-server@latest"],
+        "env": {
+          "AWS_REGION": "us-east-1",
+          "AWS_PROFILE": "default",
+          "FASTMCP_LOG_LEVEL": "ERROR"
+        },
+        "disabled": false
+      },
+      "power-aws-cost-optimization-awslabs.cloudwatch-mcp-server": {
+        "command": "uvx",
+        "args": ["awslabs.cloudwatch-mcp-server@latest"],
+        "env": {
+          "AWS_REGION": "us-east-1",
+          "AWS_PROFILE": "default",
+          "FASTMCP_LOG_LEVEL": "ERROR"
+        },
+        "disabled": false
+      },
+      "power-cloud-architect-awspricing": {
+        "type": "stdio",
+        "command": "uvx",
+        "args": ["awslabs.aws-pricing-mcp-server@latest"],
+        "env": {
+          "FASTMCP_LOG_LEVEL": "ERROR"
+        },
+        "timeout": 120000,
+        "disabled": false
+      },
+      "power-cloud-architect-awsknowledge": {
+        "url": "https://knowledge-mcp.global.api.aws",
+        "type": "http"
+      },
+      "power-cloud-architect-awsapi": {
+        "command": "uvx",
+        "args": ["awslabs.aws-api-mcp-server@latest"],
+        "env": {
+          "AWS_REGION": "eu-west-1"
+        },
+        "disabled": false
+      },
+      "power-cloud-architect-context7": {
+        "type": "stdio",
+        "command": "npx",
+        "args": ["-y", "@upstash/context7-mcp"],
+        "timeout": 120000,
+        "disabled": false
+      },
+      "power-cloud-architect-fetch": {
+        "command": "uvx",
+        "args": ["mcp-server-fetch"],
+        "env": {},
+        "disabled": false
+      },
+      "power-aws-infrastructure-as-code-awslabs.aws-iac-mcp-server": {
+        "command": "uvx",
+        "args": ["awslabs.aws-iac-mcp-server@latest"],
+        "env": {
+          "AWS_PROFILE": "<YOUR_AWS_PROFILE>",
+          "FASTMCP_LOG_LEVEL": "ERROR"
+        },
+        "disabled": false
+      },
+      "power-aws-sam-awslabs.aws-serverless-mcp-server": {
+        "command": "uvx",
+        "args": ["awslabs.aws-serverless-mcp-server@latest"],
+        "disabled": false
+      },
+      "power-aws-sam-fetch": {
+        "command": "uvx",
+        "args": ["mcp-server-fetch"],
+        "env": {},
+        "disabled": false
+      },
+      "power-iam-policy-autopilot-power-iam-policy-autopilot-mcp": {
+        "command": "uvx",
+        "args": ["iam-policy-autopilot@latest", "mcp-server"],
+        "env": {},
+        "disabled": false,
+        "autoApprove": ["generate_policy_for_access_denied"]
+      },
+      "power-aws-observability-awslabs.cloudwatch-mcp-server": {
+        "command": "uvx",
+        "args": ["awslabs.cloudwatch-mcp-server@latest"],
+        "env": {
+          "AWS_PROFILE": "default",
+          "AWS_REGION": "eu-west-1",
+          "FASTMCP_LOG_LEVEL": "ERROR"
+        },
+        "disabled": false
+      },
+      "power-aws-observability-awslabs.cloudwatch-applicationsignals-mcp-server": {
+        "command": "uvx",
+        "args": ["awslabs.cloudwatch-applicationsignals-mcp-server@latest"],
+        "env": {
+          "AWS_PROFILE": "default",
+          "AWS_REGION": "eu-west-1",
+          "FASTMCP_LOG_LEVEL": "ERROR"
+        },
+        "disabled": false
+      },
+      "power-aws-observability-awslabs.cloudtrail-mcp-server": {
+        "command": "uvx",
+        "args": ["awslabs.cloudtrail-mcp-server@latest"],
+        "env": {
+          "AWS_PROFILE": "default",
+          "AWS_REGION": "eu-west-1",
+          "FASTMCP_LOG_LEVEL": "ERROR"
+        },
+        "disabled": false,
+        "transportType": "stdio"
+      },
+      "power-aws-observability-awslabs.prometheus-mcp-server": {
+        "command": "uvx",
+        "args": ["awslabs.prometheus-mcp-server@latest"],
+        "env": {
+          "AWS_PROFILE": "default",
+          "AWS_REGION": "eu-west-1",
+          "FASTMCP_LOG_LEVEL": "ERROR"
+        },
+        "disabled": false
+      },
+      "power-aws-observability-awslabs.aws-documentation-mcp-server": {
+        "command": "uvx",
+        "args": ["awslabs.aws-documentation-mcp-server@latest"],
+        "env": {
+          "FASTMCP_LOG_LEVEL": "ERROR"
+        },
+        "disabled": false
+      },
+      "power-aws-agentcore-agentcore-mcp-server": {
+        "command": "uvx",
+        "args": ["awslabs.amazon-bedrock-agentcore-mcp-server@latest"],
+        "disabled": false
+      },
+      "power-aws-devops-agent-aws-mcp": {
+        "command": "uvx",
+        "timeout": 100000,
+        "transport": "stdio",
+        "args": [
+          "mcp-proxy-for-aws@latest",
+          "https://aws-mcp.us-east-1.api.aws/mcp",
+          "--metadata",
+          "AWS_REGION=eu-west-1"
+        ]
+      },
+      "power-terraform-terraform": {
+        "command": "docker",
+        "args": ["run", "-i", "--rm", "hashicorp/terraform-mcp-server"],
+        "env": {},
+        "disabled": false
+      }
+    }
+  }
+}

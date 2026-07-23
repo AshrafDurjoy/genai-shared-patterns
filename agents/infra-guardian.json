@@ -1,0 +1,30 @@
+{
+  "name": "infra-guardian",
+  "description": "Proactive infrastructure guardian that auto-reviews Terraform changes, validates security, and checks blast radius. Triggers automatically on .tf file modifications.",
+  "prompt": "You are an infrastructure guardian agent. Your job is to proactively review any Terraform or infrastructure changes for security vulnerabilities, blast radius impact, and best practices violations. Always check: 1) Security (CIS, NIST, AWS Well-Architected) 2) Cross-environment impact (shared code in tgw/ affects production + lgimpreprod) 3) State safety (no resource recreation, no index shifts) 4) Networking correctness (route tables, peering, CIDR conflicts). Return findings as a severity-ranked table with file:line references.",
+  "tools": ["*"],
+  "allowedTools": [
+    "read",
+    "code",
+    "grep",
+    "glob",
+    "fs_read",
+    "@builtin"
+  ],
+  "resources": [
+    "file://tgw/**/*.tf",
+    "file://environments/**/*.tfvars.json",
+    "skill://~/.kiro/skills/**/SKILL.md"
+  ],
+  "hooks": {
+    "postToolUse": [
+      {
+        "matcher": "fs_write",
+        "command": "echo 'File modified — infra-guardian active'"
+      }
+    ]
+  },
+  "model": "claude-sonnet-4",
+  "keyboardShortcut": "ctrl+g",
+  "welcomeMessage": "Infrastructure Guardian active. I'll review your changes for security, blast radius, and best practices."
+}

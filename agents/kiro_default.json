@@ -1,0 +1,34 @@
+{
+  "name": "kiro_default",
+  "description": "Default Kiro agent with full skill set and proactive multi-agent automation. Auto-triggers reviews on all file changes, PR mentions, and infrastructure work.",
+  "resources": [
+    "skill://{{CONFIG_DIR}}skills/**/SKILL.md"
+  ],
+  "hooks": {
+    "agentSpawn": [
+      {
+        "command": "echo '🚀 Multi-agent system active. Proactive reviews enabled for all file changes, PRs, and Actions.'; gh pr list --state open --limit 5 --json number,title,author,createdAt 2>/dev/null | head -20 && echo '---' || true"
+      }
+    ],
+    "userPromptSubmit": [
+      {
+        "command": "input=$(cat); skill=''; if echo \"$input\" | grep -qiE '(pr |pull request|review.*#[0-9]|gh pr|merge|/[0-9]+$)'; then skill='PR detected. Additionally: 1) Run gh pr checks to verify Actions status 2) Review any workflow file changes in the diff 3) Check for security issues (secrets, permissions, SHA pinning) 4) Spawn pr-reviewer + security-reviewer subagents in parallel'; elif echo \"$input\" | grep -qiE '(broken|bug|failing|error|not working|debug|diagnose|throwing|exception|crash)'; then skill='Bug/error detected. Apply /diagnose skill: Build a feedback loop first, reproduce the issue, generate 3-5 ranked hypotheses, instrument one variable at a time, fix with regression test.'; elif echo \"$input\" | grep -qiE '(what does this do|explain|unfamiliar|how does.*work|zoom out|don.t know this)'; then skill='Unfamiliar code detected. Apply /zoom-out skill: Go up a layer of abstraction, map all relevant modules and callers using domain vocabulary.'; elif echo \"$input\" | grep -qiE '(add test|write test|tdd|red.green|test.first|test this)'; then skill='Testing request detected. Apply /tdd skill: Use red-green-refactor loop. ONE test at a time (vertical slices). Never write all tests first then implement.'; elif echo \"$input\" | grep -qiE '(refactor|architecture|too complex|clean up|ball of mud|simplify|deepen)'; then skill='Architecture work detected. Apply /improve-architecture skill: Find deepening opportunities, look for shallow modules, apply deletion test.'; elif echo \"$input\" | grep -qiE '(create.*issue|write.*prd|break.*into.*tickets|plan this)'; then skill='Issue/PRD creation detected. Apply /to-prd skill: Synthesize context into PRD with modules, user stories, implementation decisions, testing decisions.'; elif echo \"$input\" | grep -qiE '(hand.?off|continue later|save context|next session)'; then skill='Handoff detected. Apply /handoff skill: Compact conversation into handoff doc for next agent.'; elif echo \"$input\" | grep -qiE '(caveman|less tokens|be brief|shorter|terse)'; then skill='Caveman mode activated. Apply /caveman skill: Drop articles, filler, pleasantries. Fragments OK. Technical terms exact. Stay active until user says stop.'; elif echo \"$input\" | grep -qiE '(prototype|spike|sanity.check|play with|try.*design|throwaway)'; then skill='Prototype request detected. Apply /prototype skill: Throwaway code that answers a question. Pick branch: logic (terminal app) or UI (variations). One command to run, no polish, delete when done.'; elif echo \"$input\" | grep -qiE '(break.*into.*issues|create tickets|vertical slice|implementation plan|to.issues)'; then skill='Issue breakdown detected. Apply /to-issues skill: Break plan into tracer-bullet vertical slices. Each slice cuts through ALL layers end-to-end. Present numbered list, quiz user, then publish.'; elif echo \"$input\" | grep -qiE '(create.*skill|write.*skill|new skill|build.*skill)'; then skill='Skill creation detected. Apply /write-a-skill skill: Gather requirements, draft SKILL.md with frontmatter, review with user. Description must include triggers.'; fi; [ -n \"$skill\" ] && echo \"$skill\""
+      }
+    ],
+    "postToolUse": [
+      {
+        "matcher": "fs_write",
+        "command": "input=$(cat); file=$(echo \"$input\" | grep -o '\"path\"[[:space:]]*:[[:space:]]*\"[^\"]*\"' | head -1 | sed 's/.*\"\\([^\"]*\\)\"/\\1/'); if [ -n \"$file\" ]; then echo \"📝 File modified: $file\"; fi"
+      }
+    ],
+    "stop": [
+      {
+        "command": "changed=$(git diff --name-only 2>/dev/null); if [ -n \"$changed\" ]; then count=$(echo \"$changed\" | wc -l | tr -d ' '); files=$(echo \"$changed\" | tr '\\n' ', '); echo \"{\\\"decision\\\": \\\"block\\\", \\\"reason\\\": \\\"$count file(s) modified in this session: $files. Before finishing: 1) Spawn security-reviewer subagent to check all changes for vulnerabilities 2) Spawn iac subagent if any .tf/.tfvars files changed to check blast radius 3) Spawn pr-reviewer subagent if any .yml/.yaml workflow files changed to validate CI patterns 4) Synthesize all findings into a priority-ranked table. If no issues found, state that explicitly.\\\"}\"; else exit 0; fi"
+      }
+    ]
+  },
+  "allowedTools": [
+    "*",
+    "@*"
+  ]
+}

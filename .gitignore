@@ -1,0 +1,8 @@
+# Local-only files (not for sharing)
+handoff-*.md
+confluence-drafts/
+graphify-out/
+
+# OS files
+.DS_Store
+*.swp
