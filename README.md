@@ -30,6 +30,17 @@ A production-grade collection of skills, steering rules, agent personas, and pow
 
 ---
 
+## What Makes This Different
+
+| Point | Detail |
+|-------|--------|
+| Production-tested in regulated finance | Not theoretical. These run daily in a team managing 200+ AWS accounts under FCA oversight. |
+| Tool-agnostic with template variables | Swap `{{CONFIG_DIR}}`, `{{WORKSPACE}}`, `{{ORG}}` and it works in any agent. Zero vendor lock-in. |
+| Skills are composable, not monolithic | Each skill is one file. Combine them. Override them. Delete what you do not need. |
+| Self-improving by design | The compounding-engineering and dream-consolidation skills mean the system gets better every session without manual intervention. |
+
+---
+
 ## Quick Start (30 seconds)
 
 **Claude Code (CLAUDE.md)**
@@ -226,15 +237,6 @@ Then customise the template variables:
 | incident-kit | incident-response + diagnose + aws-troubleshoot + handoff | Production incident response |
 
 ---
-
-## What Makes This Different
-
-| Point | Detail |
-|-------|--------|
-| Production-tested in regulated finance | Not theoretical. These run daily in a team managing 200+ AWS accounts under FCA oversight. |
-| Tool-agnostic with template variables | Swap `{{CONFIG_DIR}}`, `{{WORKSPACE}}`, `{{ORG}}` and it works in any agent. Zero vendor lock-in. |
-| Skills are composable, not monolithic | Each skill is one file. Combine them. Override them. Delete what you do not need. |
-| Self-improving by design | The compounding-engineering and dream-consolidation skills mean the system gets better every session without manual intervention. |
 
 ---
 
