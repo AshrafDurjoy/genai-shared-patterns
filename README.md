@@ -1,233 +1,275 @@
 # genai-shared-patterns
 
-Shared, reusable patterns for **GenAI-assisted engineering** across the organisation. Tool-agnostic: works with Kiro CLI, Claude Code, Cursor, Copilot, Gemini CLI, Windsurf, Aider, or any tool that reads markdown instructions.
+**Production-tested GenAI engineering patterns from a regulated enterprise. Not toy demos.**
 
-Whether you're using AI for simple chat-based assistance or fully autonomous agentic workflows, these patterns give your tool knowledge about engineering standards, guardrails, and optimised workflows. The goal: more leverage from AI, with quality and safety built in.
-
-**For everyone.** Not tied to one team or one tool. Adopt what's useful, contribute what you've learned, share what works.
-
----
-
-## What's in this repo?
-
-| Folder | Purpose |
-|--------|---------|
-| [`skills/`](#skills) | Task-specific patterns (activated when relevant) |
-| [`steering/`](#steering) | Always-on rules (applied to every conversation) |
-| [`agents/`](#agents) | Specialist AI personas for different review/work modes |
-| [`powers/`](#powers) | Pre-built capability packs (AWS, design systems, etc.) |
-| [`settings/`](#settings) | MCP server config examples |
-| [`scripts/`](#scripts) | Helper automation scripts |
+[![GitHub stars](https://img.shields.io/github/stars/AshrafDurjoy/genai-shared-patterns?style=social)](https://github.com/AshrafDurjoy/genai-shared-patterns/stargazers)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![Tool Agnostic](https://img.shields.io/badge/works%20with-any%20AI%20tool-purple.svg)](#compatible-tools)
 
 ---
 
-## Quick Start
+## Why This Exists
 
-1. Clone this repo
-2. Copy or symlink the patterns you want into your tool's config directory
-3. Replace template variables with your values (see [Template Variables](#template-variables))
-
-### Template Variables
-
-These placeholders appear throughout the config. Replace them with your team's values:
-
-| Variable | Description | Example |
-|----------|-------------|---------|
-| `{{CONFIG_DIR}}` | Your AI tool's config directory | `~/.kiro`, `~/.claude`, `~/.cursor` |
-| `{{WORKSPACE}}` | Your workspace/repos root | `~/repos`, `~/projects` |
-| `{{ORG}}` | Your GitHub/GitLab org name | `my-org` |
-| `{{REPO_PREFIX}}` | Common repo naming prefix | `platform-`, `svc-` |
-| `{{TICKET_PREFIX}}` | Jira/ticket prefix | `PROJ`, `ENG` |
-| `{{REPO}}` | Current repository name | `my-service` |
+Most AI coding setups are fragile prompt files that break the moment you leave a demo environment. This repo contains the guardrails, skills, and orchestration patterns that actually survive in regulated financial services. 56 skills. 8 always-on steering rules. Battle-hardened by daily use across 200+ infrastructure repos.
 
 ---
 
-## Skills
+## Quick Start (60 seconds)
 
-Task-specific knowledge activated by trigger phrases. Each skill is a markdown file that teaches the AI how to perform a specific task well, like a runbook for the AI.
+Copy one file into your project root. Instant improvement.
 
-### Orchestration and Workflow
+```bash
+# Clone
+git clone https://github.com/AshrafDurjoy/genai-shared-patterns.git
 
-| Skill | Purpose |
-|-------|---------|
-| `fleet-orchestrator` | Coordinate 10+ work items through batched waves of subagents |
-| `loop-engineering` | Iterative goal-driven execution with verification gates |
-| `dream-consolidation` | Promote learnings into permanent rules via approval gates |
-| `self-evolve` | Web research for new patterns, tools, and AI agent trends |
-| `compounding-engineering` | Auto-capture corrections so mistakes never repeat |
-| `btw` | Quick side-question via subagent without polluting main context |
+# Copy the core steering rules to your project
+cp genai-shared-patterns/steering/core-rules.md ~/.kiro/steering/
+
+# Or just grab one skill to try immediately
+cp -r genai-shared-patterns/skills/verify/ ~/.kiro/skills/
+```
+
+That single `verify` skill gives your AI agent domain-specific verification (Terraform fmt+validate, Python lint, TypeScript build) that runs automatically after every code change. No more "looks good to me" from an agent that never checked.
+
+**Template variables** make it yours instantly:
+```
+{{CONFIG_DIR}}   -> your config directory
+{{WORKSPACE}}    -> your workspace root
+{{ORG}}          -> your GitHub org
+```
+
+Find-and-replace these three values and the entire system adapts to your environment.
+
+---
+
+## Architecture
+
+```
+genai-shared-patterns/
+|
+|-- steering/              # 8 always-on rules (guardrails that never sleep)
+|   |-- core-rules.md         # Safety, scope, tool selection, git conventions
+|   |-- instincts.md          # Pattern-matched fast decisions (no deliberation)
+|   |-- multi-agent-orchestration.md
+|   |-- coding-guidelines.md
+|   |-- aws-rules.md
+|   |-- file-access.md
+|   |-- shared-memory.md
+|   +-- evolution-inbox.md
+|
+|-- skills/                # 56 reactive skills (fire on trigger, unload after)
+|   |-- fleet-orchestrator/    # 10+ parallel agents with dependency resolution
+|   |-- loop-engineering/      # Iterate-until-done with verification gates
+|   |-- compounding-engineering/  # Corrections auto-promote to permanent rules
+|   |-- hermes-multiagent/     # 16-agent team (coder, reviewer, debugger, etc.)
+|   |-- dream-consolidation/   # Self-evolution: learn, archive, promote
+|   +-- ... (56 total)
+|
+|-- agents/                # 13 pre-built agent personas
+|   |-- architect.json
+|   |-- engineer.json
+|   |-- security-reviewer.json
+|   +-- ... (13 total)
+|
+|-- powers/                # 8 domain power packs (deep expertise bundles)
+|   |-- cloud-architect/       # 30+ AWS/cloud sub-skills
+|   |-- pydanticai/
+|   |-- servicenow-sdk/
+|   +-- ... (8 total)
+|
+|-- scripts/               # Automation (self-update, self-evolve, worktree agents)
+|-- docs/adr/              # Architecture Decision Records
+|-- settings/              # MCP server configuration templates
++-- RUNBOOKS.md            # Operational procedures
+```
+
+---
+
+## Skills Reference
+
+### Orchestration and Meta-Skills
+
+| Skill | What it does |
+|-------|-------------|
+| `fleet-orchestrator` | Coordinate 10+ parallel agents with task queues, wave dispatch, and conflict resolution |
+| `loop-engineering` | Iterate until a goal passes verification, with hard caps and drift detection |
+| `agent-team` | Multi-perspective collaboration where agents challenge each other |
+| `hermes-multiagent` | 16-role agent team (planner, coder, tester, reviewer, debugger, and more) |
+| `harness` | Agent design patterns, orchestrator templates, QA agent guides |
+| `compounding-engineering` | Every correction auto-compounds into permanent improvement |
+| `dream-consolidation` | Self-evolution: accumulate learnings, promote to rules at threshold |
+| `self-evolve` | Web research + internal health check + actionable synthesis |
+| `batch-operations` | Coordinate multi-file transformations via subagents |
+| `handoff` | Compact context into a handoff document for another agent |
 
 ### Development
 
-| Skill | Purpose |
-|-------|---------|
-| `development` | Diagnosis, TDD, simplification, architecture improvement, prototyping |
-| `verify` | Domain-specific verification patterns (Terraform, Python, Go, shell, CI) |
-| `review` | Code review, security review, PR review, multi-agent deep review |
-| `planning` | Grilling, PRDs, issue breakdown, session goals, triage |
-| `terraform` | Diagnose-first Terraform/OpenTofu guidance with safety rails |
-| `teach` | Adaptive teaching with layered delivery and active recall |
+| Skill | What it does |
+|-------|-------------|
+| `development` | Unified diagnosis, TDD, simplification, architecture improvement, prototyping |
+| `tdd` | Test-driven development with deep modules, mocking patterns, refactoring guides |
+| `prototype` | Rapid prototyping for UI and logic with working code |
+| `coding-guidelines` | Language-specific style enforcement with examples |
+| `diagnose` | Root cause analysis before fixing (never blind-edit) |
+| `simplify` | Parallel review agents for post-implementation quality passes |
+| `improve-architecture` | Interface design, deepening, language improvements |
+| `blast-radius` | Assess impact before making changes |
 
-### Documentation and Architecture
+### Review and Verification
 
-| Skill | Purpose |
-|-------|---------|
+| Skill | What it does |
+|-------|-------------|
+| `verify` | Domain-specific verification (Terraform, Python, TypeScript, Go, shell, infra) |
+| `review` | Code review with security awareness |
+| `pr-review` | Pull request review with plan analysis |
+| `deep-review` | Multi-agent thorough review for critical changes |
+| `code-review` | Focused code quality review |
+| `security-review` | Security-focused audit with OWASP and supply chain checks |
+
+### Planning and Documentation
+
+| Skill | What it does |
+|-------|-------------|
+| `planning` | PRDs, issue breakdown, session goals, triage |
+| `to-prd` | Convert ideas into structured Product Requirement Documents |
+| `to-issues` | Break PRDs into actionable Jira/GitHub issues |
+| `triage` | Prioritize and categorize incoming work |
+| `documentation` | Generate or improve docs, READMEs, ADRs |
+| `grill-with-docs` | Stress-test designs against the domain model |
+| `grill-me` | Challenge your thinking before you build |
+| `presentation-builder` | Full slide decks with scripts, timing, and speaker notes |
+
+### Infrastructure and Cloud
+
+| Skill | What it does |
+|-------|-------------|
+| `terraform` | Diagnose-first Terraform guidance (modules, tests, CI, state) |
+| `terraform-patterns` | Code patterns, module patterns, state management, security compliance |
+| `terraform-safety` | Pre-apply safety checks and blast radius assessment |
+| `terraform-ci` | CI/CD workflow patterns for Terraform |
+| `aws-cdk-development` | CDK patterns and development workflow |
+| `aws-serverless-eda` | Serverless and event-driven architecture (Lambda, API GW, DynamoDB, Step Functions) |
+| `aws-agentic-ai` | Bedrock AgentCore for deploying AI agents at scale |
+| `aws-cost-operations` | Cost analysis, CloudWatch alarms, operational patterns |
+| `aws-troubleshoot` | AWS debugging and issue resolution |
+| `aws-mcp-setup` | MCP server configuration for AWS tools |
+| `k8s-ops` | Kubernetes operations and troubleshooting |
+| `tgw-networking` | Transit Gateway and Cloud WAN patterns |
+| `incident-response` | Structured triage and resolution workflow |
+
+### Workflow and Communication
+
+| Skill | What it does |
+|-------|-------------|
+| `commit-message` | Conventional commits from staged changes |
+| `github-actions` | CI/CD workflow patterns for GitHub Actions |
+| `teach` | Teach concepts interactively within the workspace |
+| `btw` | Quick side-questions without polluting main context |
+| `zoom-out` | Step back and see the bigger picture |
+| `caveman` | Explain complex things simply |
+| `goal` | Define and track verifiable objectives |
+| `knowledge-lint` | Health check for your knowledge base |
 | `repo-architect` | Auto-generate CONTEXT.md from repo structure |
-| `knowledge-lint` | Health check for CONTEXT files and knowledge graph |
-| `presentation-builder` | Build slide decks with scripts, handouts, and demos |
-
-### Pre-existing Skills (from earlier versions)
-
-| Skill | Purpose |
-|-------|---------|
-| `agent-team` | Multi-agent collaboration and challenge patterns |
-| `aws-serverless-eda` | AWS serverless and event-driven architecture |
-| `aws-agentic-ai` | AWS Bedrock AgentCore deployment and management |
-| `terraform-patterns` | Deep Terraform patterns with references |
-| `hermes-multiagent` | Multi-agent role definitions (reviewer, coder, etc.) |
-| `harness` | Skill testing, writing guides, and orchestrator templates |
-| `triage` | Issue triage workflow |
-| `prototype` | Throwaway code to answer design questions |
-| `diagnose` | Hard bug diagnosis |
-| `improve-architecture` | Architecture improvement with HTML reports |
-| `grill-with-docs` | Stress-test designs against CONTEXT.md |
-| `tdd` | Test-driven development patterns |
-| `aws-cost-operations` | AWS cost and operations patterns |
-| `coding-guidelines` | General coding style examples |
-| `handoff` | Session handoff documents |
-| `simplify` | Parallel review agents for code quality |
-| `blast-radius` | Terraform blast radius analysis |
-| `aws-troubleshoot` | AWS troubleshooting patterns |
-| `aws-mcp-setup` | AWS MCP server configuration |
-| `aws-cdk-development` | AWS CDK patterns and best practices |
+| `team-performance` | Pull delivery data for evidence-based reviews |
+| `write-a-skill` | Create new skills with proper structure and progressive disclosure |
 
 ---
 
-## Steering
+## What Makes This Different
 
-Always-on rules applied to every AI conversation. These encode team standards so the AI follows them without being asked.
+- **From a regulated environment.** These patterns survive compliance reviews, not just hackathons. Real file access controls, real secret safety, real scope enforcement. If your agent can `rm -rf /` or echo credentials, your setup is a liability.
 
-| File | Purpose |
-|------|---------|
-| `core-rules.md` | Environment, safety, git naming, verification hooks, context budget |
-| `instincts.md` | Fast-path pattern matching (no deliberation needed) |
-| `aws-rules.md` | AWS-specific guidance and secret safety |
-| `evolution-inbox.md` | Self-evolution findings check on session start |
-| `multi-agent-orchestration.md` | Rules for coordinating multiple agents |
-| `shared-memory.md` | Knowledge graph and memory patterns |
-| `coding-guidelines.md` | Code style conventions |
-| `file-access.md` | Filesystem access boundaries |
+- **Self-improving.** The compounding engineering + dream consolidation loop means mistakes become permanent corrections. The system gets better every session without manual rule-writing.
+
+- **Multi-agent orchestration at scale.** Fleet orchestrator handles 10+ parallel agents with dependency graphs, conflict resolution, and wave-based dispatch. Not a prompt that says "be thorough."
+
+- **Tool-agnostic by design.** Template variables and standard markdown mean this works with any AI coding assistant. No vendor lock-in. Switch tools tomorrow, keep your patterns forever.
 
 ---
 
-## Agents
+## Compatible Tools
 
-Specialist personas for different work modes. These define role, focus, and constraints for specialised AI behaviour.
+This repo works with any AI coding tool that reads markdown instructions:
+
+| Tool | How to use |
+|------|-----------|
+| **Kiro CLI** | Native support. Drop files into `~/.kiro/` |
+| **Claude Code** | Use as CLAUDE.md or project instructions |
+| **Cursor** | Add to `.cursor/rules/` directory |
+| **GitHub Copilot** | Use as `.github/copilot-instructions.md` |
+| **Gemini CLI** | Reference in GEMINI.md or system instructions |
+| **Windsurf** | Add to `.windsurfrules` |
+| **Aider** | Reference in `.aider.conf.yml` conventions |
+| **Any MCP-compatible tool** | Use the `settings/mcp.json` template |
+
+---
+
+## Power Packs
+
+Deep expertise bundles that go beyond single skills:
+
+| Power Pack | Coverage |
+|-----------|----------|
+| `cloud-architect` | 30+ sub-skills: AWS SAM, Step Functions, Graviton migration, observability, Terraform, and more |
+| `pydanticai` | PydanticAI framework patterns with MCP integration |
+| `servicenow-sdk` | ServiceNow development with multi-provider support |
+| `design-system-scaffold` | Component library scaffolding with design tokens |
+| `iam-policy-autopilot` | Least-privilege IAM policy generation from access patterns |
+| `aws-lambda-durable-functions` | Durable execution patterns for Lambda |
+| `ltm-power` | Long-term and short-term memory for persistent agent context |
+| `aws-cost-optimization` | Cost analysis and optimization recommendations |
+
+---
+
+## Agent Personas
+
+Pre-configured agent identities for different workflows:
 
 | Agent | Role |
 |-------|------|
-| `architect` | System design and architecture decisions |
-| `debugger` | Root cause analysis and fix verification |
-| `engineer` | Implementation with quality standards |
-| `security-reviewer` | Vulnerability assessment and CIS compliance |
-| `pr-reviewer` | Pull request review with inline comments |
+| `architect` | System design and technical decisions |
+| `engineer` | Implementation and delivery |
+| `engineering-manager` | Sprint health, delivery metrics, coordination |
+| `security-reviewer` | Security audit and compliance |
+| `pr-reviewer` | Pull request analysis and approval |
 | `infra-guardian` | Infrastructure safety and blast radius |
-| `researcher` | Investigation and option analysis |
-| `product-manager` | Requirements and user story refinement |
-| `engineering-manager` | Delivery metrics and sprint health |
-| `ci-workflow-agent` | GitHub Actions and pipeline debugging |
+| `debugger` | Root cause analysis and fix |
+| `researcher` | Investigation and options analysis |
+| `product-manager` | Requirements and prioritization |
+| `ci-workflow-agent` | Pipeline design and troubleshooting |
+| `iac` | Infrastructure as Code specialist |
+| `kiro_default` | General-purpose with full skill access |
+| `anthropic-skills` | Anthropic-native skill format |
 
 ---
 
-## Powers
+## Contributing
 
-Pre-built capability packs with deep domain knowledge. These are larger skill bundles for specific technology domains.
+Contributions are welcome. The bar: patterns must be production-tested, not theoretical.
 
-| Power | Domain |
-|-------|--------|
-| `cloud-architect` | Multi-cloud architecture patterns (AWS, GCP, observability) |
-| `aws-cost-optimization` | Cost analysis and savings recommendations |
-| `aws-lambda-durable-functions` | Durable execution patterns for Lambda |
-| `iam-policy-autopilot` | Least-privilege IAM policy generation |
-| `pydanticai` | PydanticAI agent framework patterns |
-| `servicenow-sdk` | ServiceNow integration patterns |
-| `design-system-scaffold` | Design system bootstrapping |
-| `ltm-power` | Long-term memory patterns |
+1. Fork the repo
+2. Create a branch (`git checkout -b add-skill-name`)
+3. Add your skill following the structure in `skills/write-a-skill/SKILL.md`
+4. Test it in at least one real project
+5. Open a PR with a description of what it does and where you used it
 
----
-
-## Settings
-
-Example MCP server configurations for connecting AI tools to external services.
-
-- `mcp.json` - Example MCP configuration (AWS, memory, web search, etc.)
-- `MCP-SETUP.md` - Setup guide for MCP servers
+Good contributions:
+- New skills with clear triggers and structured output
+- Power packs for frameworks or platforms not yet covered
+- Improvements to existing skills based on real usage
+- Bug fixes or edge cases you hit in production
 
 ---
 
-## Scripts
+## License
 
-Helper automation:
-
-| Script | Purpose |
-|--------|---------|
-| `self-evolve.sh` | Run self-evolution scan for new patterns |
-| `self-update.sh` | Pull latest shared config updates |
-| `worktree-agent.sh` | Git worktree management for parallel agent work |
+MIT. Use it, fork it, adapt it. Attribution appreciated but not required.
 
 ---
 
-## How to Contribute
+If this repo saves you from one hallucinated `rm -rf` or one unverified Terraform apply, it paid for itself.
 
-1. **Add a skill**: Create `skills/<name>/SKILL.md` following the pattern (trigger, process, constraints)
-2. **Add a steering rule**: Edit existing steering files or create new ones with frontmatter
-3. **Share a pattern**: If you discover an AI workflow that saves time, document it as a skill
-4. **Report issues**: If a pattern produces bad results, file an issue so we can fix the guardrails
+**Star this repo** to bookmark it, and watch for updates as new skills land weekly.
 
-### Skill Structure
-
-```
-skills/
-  my-skill/
-    SKILL.md          # Main skill definition (trigger, process, constraints)
-    .memory.md        # Optional: accumulated lessons from usage
-    references/       # Optional: supporting docs loaded on demand
-```
-
-### Quality Bar
-
-Every contribution should be:
-- **Tool-agnostic** - works with any AI coding tool that reads markdown
-- **Templatized** - uses `{{VARIABLES}}` not hardcoded paths or org names
-- **Guardrailed** - includes constraints and safety rules, not just happy-path instructions
-- **Tested** - the contributor has used the pattern in real work
-
----
-
-## Design Principles
-
-1. **Guardrails over speed** - every pattern includes what NOT to do
-2. **Boring over clever** - obvious solutions that anyone can understand
-3. **Compound improvement** - corrections become permanent rules automatically
-4. **Tool-agnostic** - markdown patterns work with any AI tool
-5. **Progressive disclosure** - skills load references on demand, not upfront
-6. **Scope control** - AI touches only what it's asked to, never scope-creeps
-
----
-
-## FAQ
-
-**Q: Which AI tool does this work with?**
-A: Any tool that reads markdown instructions: Kiro CLI, Claude Code, Cursor, Copilot, Gemini CLI, Windsurf, Aider. The patterns are tool-agnostic.
-
-**Q: Do I need all of this?**
-A: No. Pick what's relevant. Start with `steering/core-rules.md` and a few skills that match your daily work.
-
-**Q: How do I customise for my team?**
-A: Replace the `{{VARIABLES}}` with your team's values. Add team-specific skills. Remove what doesn't apply.
-
-**Q: What's a "steering file" vs a "skill"?**
-A: Steering is always active (like team standards). Skills activate only when triggered by specific phrases or task types.
-
-**Q: How do corrections compound?**
-A: When the AI makes a mistake and you correct it, the `compounding-engineering` skill captures that correction into a permanent rule. Next session, it won't make the same mistake.
+[![Star History Chart](https://api.star-history.com/svg?repos=AshrafDurjoy/genai-shared-patterns&type=Date)](https://star-history.com/#AshrafDurjoy/genai-shared-patterns&Date)
